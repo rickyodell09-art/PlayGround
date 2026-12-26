@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#090e0f">
+  <title>Night Run — Extraction Protocol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Night Run extraction game">
+    <canvas id="game" aria-label="Game field"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Night Run home"><span class="brand-mark">N</span><span>NIGHT<span class="brand-dim">RUN</span><small>FIELD OPERATIONS / 07</small></span></a>
+      <div class="raid-tag"><i></i> RAID IN PROGRESS <b>·</b> 02:41</div>
+      <button id="pause-btn" class="icon-button" aria-label="Pause game" title="Pause (Esc)">Ⅱ</button>
+    </header>
+    <section class="mission-card glass">
+      <div class="eyebrow"><span class="live-dot"></span> ACTIVE CONTRACT <span class="contract-id">NR—07</span></div>
+      <h1>After hours<span>.</span></h1>
+      <p>Recover the marked intel and make it to the extraction zone.</p>
+      <div class="objective-row"><span class="objective-icon">◇</span><div><strong id="objective-title">Secure the intel</strong><small id="objective-sub">Search the marked supply cases <b>0 / 3</b></small></div></div>
+      <div class="objective-row extract-row"><span class="objective-icon">↗</span><div><strong>Extraction point</strong><small>South-east service road</small></div></div>
+      <div class="mission-divider"></div>
+      <div class="mission-meta"><span>ZONE</span><b>DOCKLANDS · 07</b></div>
+      <div class="mission-meta"><span>THREAT</span><b class="threat">●●●<i>●</i></b></div>
+    </section>
+    <aside class="right-stack">
+      <div class="map-card glass"><div class="card-label">LOCAL COMMS <span>LIVE</span></div><div class="minimap-wrap"><canvas id="minimap" width="180" height="130"></canvas></div><div class="map-coords"><span>SECTOR 07-B</span><span id="map-direction">N ↑</span></div></div>
+      <div class="squad-card glass"><div class="card-label">OPERATOR <span>YOU</span></div><div class="operator-row"><div class="operator-avatar">R</div><div><strong>ROOK</strong><small>FIELD SPECIALIST</small></div><span class="signal">▰▰▰</span></div></div>
+    </aside>
+    <footer class="bottom-ui">
+      <div class="vitals glass"><div class="vital-line"><span class="vital-symbol health-symbol">+</span><div class="vital-track"><div id="health-bar" class="vital-fill health-fill"></div></div><b id="health-value">100</b></div><div class="vital-line"><span class="vital-symbol stamina-symbol">ϟ</span><div class="vital-track"><div id="stamina-bar" class="vital-fill stamina-fill"></div></div><b id="stamina-value">100</b></div></div>
+      <div class="weapon-card glass"><div class="weapon-icon">╱╲<br>▰</div><div class="weapon-info"><small>PRIMARY · 5.56 NATO</small><strong>VKR-9 <span>CARBINE</span></strong></div><div class="ammo"><b id="ammo-count">30</b><span>/ <i id="reserve-count">90</i></span></div><div class="reload-mark">R</div></div>
+      <div class="weight-card glass"><span>LOAD</span><div class="weight-track"><i id="weight-bar"></i></div><b id="weight-value">4.2<span>kg</span></b><small>LIGHT</small></div>
+      <div id="hint" class="action-hint"><kbd>W A S D</kbd> MOVE <span>·</span> <kbd>MOUSE</kbd> AIM <span>·</span> <kbd>CLICK</kbd> FIRE <span>·</span> <kbd>E</kbd> INTERACT</div>
+    </footer>
+    <div id="crosshair" class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <div id="toast" class="toast"></div>
+    <div id="touch-controls" class="touch-controls" aria-label="Touch controls"><div id="touch-stick" class="touch-stick"><i></i><span>MOVE</span></div><button id="touch-fire" class="touch-action fire-action">FIRE</button><button id="touch-run" class="touch-action run-action">RUN</button><button id="touch-interact" class="touch-action interact-action">E</button></div>
+    <div id="interaction" class="interaction glass"><div class="interact-key">E</div><div><strong id="interaction-title">SEARCH SUPPLY CASE</strong><small id="interaction-sub">Hold to secure intel</small></div><div class="progress-ring"><i id="interact-progress"></i></div></div>
+    <div id="overlay" class="overlay">
+      <div class="overlay-noise"></div><div class="overlay-content">
+        <div class="overlay-kicker"><span></span> EXTRACTION PROTOCOL / FIELD SIMULATION</div>
+        <div class="title-lockup"><div class="title-number">07</div><h2>NIGHT<br><em>RUN</em><span class="title-period">.</span></h2></div>
+        <p class="overlay-copy">The docks go quiet at 0200.<br>Get in, secure the intel, get out.</p>
+        <div class="briefing"><div><small>OPERATION</small><b>AFTER HOURS</b></div><div><small>AREA</small><b>DOCKLANDS · SECTOR 07</b></div><div><small>OBJECTIVE</small><b>3 INTEL CASES</b></div></div>
+        <button id="deploy-btn" class="deploy-button"><span>DEPLOY TO ZONE</span><b>↗</b></button>
+        <div class="overlay-controls"><span><kbd>WASD</kbd> MOVE</span><span><kbd>SHIFT</kbd> SPRINT</span><span><kbd>CLICK</kbd> FIRE</span><span><kbd>E</kbd> INTERACT</span></div>
+        <div class="overlay-footer"><span>PRIVATE MILITARY CONTRACTOR · NIGHT SHIFT</span><span>VER 0.7.4</span></div>
+      </div><div class="overlay-art"><div class="art-grid"></div><div class="art-sun"></div><div class="art-scanline"></div><div class="art-coordinate">51°30'26.4"N<br>00°04'39.2"W</div><div class="art-label">DOCKLANDS<br><span>LONDON / UK</span></div><div class="art-cross">＋</div></div>
+    </div>
+    <div id="end-screen" class="end-screen hidden"><div class="end-card glass"><div class="end-kicker">MISSION REPORT <span>NR—07</span></div><h2 id="end-title">EXFIL<br>COMPLETE<span>.</span></h2><p id="end-copy">Intel secured. You made it out.</p><div class="report-stats"><div><small>INTEL SECURED</small><b id="end-intel">3 / 3</b></div><div><small>THREATS NEUTRALIZED</small><b id="end-kills">0</b></div><div><small>CONDITION</small><b id="end-condition">NOMINAL</b></div></div><button id="replay-btn" class="deploy-button"><span>RUN IT BACK</span><b>↻</b></button></div></div>
+    <div id="pause-screen" class="pause-screen hidden"><div class="pause-card glass"><div class="eyebrow">FIELD SIMULATION / PAUSED</div><h2>HOLD<br>POSITION<span>.</span></h2><p>Take a breath. The zone will wait.</p><button id="resume-btn" class="deploy-button"><span>RESUME RAID</span><b>▶</b></button><small>PRESS ESC TO RESUME</small></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
